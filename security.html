@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Економічна безпека Португалії — Аналіз</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="page-shell">
+    <header class="main-header">
+        <div class="navbar">
+            <div class="brand">
+                <div class="flag-dot" aria-hidden="true"></div>
+                Економічна безпека Португалії
+            </div>
+            <nav class="nav-links" aria-label="Головна навігація">
+                <a href="index.html">Резюме</a>
+                <a href="security.html">Економічна безпека</a>
+                <a href="threats.html">Загрози та протидія</a>
+            </nav>
+        </div>
+    </header>
+
+      <main class="page-inner">
+        <section class="section-card">
+            <div class="section-content">
+                <div class="section-heading">
+                    <div>
+                        <div class="section-kicker">Аналітичний огляд</div>
+                        <h1 class="section-title">Економічна безпека Португалії</h1>
+                    </div>
+                </div>
+             <p class="section-subtitle">
+                    Аналіз ґрунтується на показниках демографічного навантаження, енергетичної й інвестиційної
+                    безпеки, зовнішньоекономічної позиції, продовольчої та соціальної складових за 2013&ndash;2024&nbsp;рр.
+                </p>
+            <div class="summary-text">
+                На основі аналізу показників за 2013–2024&nbsp;рр. можна зробити висновок, що економічна безпека Португалії має змішаний характер, поєднуючи сильні сторони та серйозні виклики. Виробнича безпека демонструє позитивну динаміку завдяки зростанню урожайності зернових у 2013–2022 роках. Демографічна безпека також є високою, оскільки очікувана тривалість життя стабільно зростає та залишається на оптимальному рівні.
+             <br><br>
+                Водночас енергетична безпека залишається проблемною через високий рівень імпортної залежності, що підвищує вразливість країни до зовнішніх шоків. Ситуація у сфері зовнішньоекономічної безпеки також є ризиковою через надмірну відкритість економіки. Це робить Португалію чутливою до глобальних цінових коливань та змін на світових ринках.
+              <br><br>
+                Інвестиційна безпека характеризується помірною, але нестійкою позитивною динамікою, оскільки частка чистого приросту ПІІ зростає, але залишається недостатньою. Соціальна безпека є найуразливішою через значний децильний розрив між найбагатшими та найбіднішими групами населення. Це свідчить про глибоку соціальну нерівність, що негативно впливає на загальний рівень економічної безпеки країни.
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <h2>Інтерактивні графіки ключових показників</h2>
+            <p class="section-intro">
+                Нижче наведені динамічні графіки, створені на основі статистичних даних щодо виробничої, демографічної, енергетичної, 
+                зовнішньоекономічної, інвестиційної та соціальної безпеки Португалії.
+            </p>
+
+            
+ <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Виробнича безпека (2013&ndash;2022)</h3>
+                        <canvas id="demographicChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Демографічна безпека (2015&ndash;2024)</h3>
+                        <canvas id="importChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Енергетична безпека (2014&ndash;2023)</h3>
+                        <canvas id="renewableChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Зовнішньоекономічна безпека (2015&ndash;2024)</h3>
+                        <canvas id="tradeChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Інвестиційна безпека (2015&ndash;2024)</h3>
+                        <canvas id="fdiChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Соціальна безпека (2014&ndash;2023)</h3>
+                        <canvas id="healthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    </section>
+</main>
+<script>
+    function buildLineChart(ctxId, labels, data, label) {
+        const ctx = document.getElementById(ctxId).getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: label,
+                    data: data,
+                    tension: 0.3,
+                    borderWidth: 2,
+                    pointRadius: 3,
+                    pointHoverRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, labels: { color: '#e5e7eb' } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + '';
+                            }
+                        }
+                    }
+                },
+                interaction: { intersect: false, mode: 'index' },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Рік', color: '#e5e7eb' },
+                        ticks: { color: '#e5e7eb' },
+                        grid: { color: 'rgba(148,163,184,0.3)' }
+                    },
+                    y: {
+                        beginAtZero: false,
+                        ticks: { color: '#e5e7eb' },
+                        grid: { color: 'rgba(148,163,184,0.3)' }
+                    }
+                }
+            }
+        });
+    }
+
+    const yearsDem = [2013,2014,2015,2016,2017,2018,2019,2020,2021,2022];
+    const demData = [43.4, 44.2, 46.1, 44.2, 47.6, 48.1, 51.8, 48.8, 53.8, 51.4, 43.4, 53.8, 47.9];
+
+    const yearsImport = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+    const importData = [81.3, 81.3, 81.6, 81.5, 81.9, 81.5, 81.5, 81.8, 82.5, 82.7, 81.3, 82.7, 81.76];
+
+    const yearsRen = [2014,2015,2016,2017,2018,2019,2020,2021,2022,2023];
+    const renData = [70.234, 76.293, 72.241, 77.965, 75.657, 73.875, 65.282, 66.925, 71.274, 66.866, 65.282, 77.965, 71.6612];
+
+    const yearsTrade = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+    const tradeData = [80.6, 79.5, 84.8, 86.7, 86.8, 76.5, 85.9, 101.4, 93.9, 91.1, 76.5, 101.4, 86.7];
+
+    const yearsFDI = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+    const fdiData = [0.6,3.6,5.0,3.5,4.5,1.8,3.6,5.1,3.9,4.3];
+
+    const yearsHealth = [2014,2015,2016,2017,2018,2019,2020,2021,2022,2023];
+    const healthData = [9.34,9.32,9.39,9.31,9.41,9.51,10.55,11.12,10.47,10.00];
+
+    buildLineChart('demographicChart', yearsDem, demData, 'Урожайність, ц/га');
+    buildLineChart('importChart', yearsImport, importData, 'Очікувана тривалість життя, %');
+    buildLineChart('renewableChart', yearsRen, renData, 'Рівень імпортної залежності,%');
+    buildLineChart('tradeChart', yearsTrade, tradeData, 'Відкритість економіки');
+    buildLineChart('fdiChart', yearsFDI, fdiData, 'Чистий приріст ПІІ до ВВП, %');
+    buildLineChart('healthChart', yearsHealth, healthData, 'Видатки на охорону здоров’я, % ВВП');
+</script>
+    <footer class="main-footer">
+                              Гордійчук Дарина, 2025
+    </footer>
+</div>
+
+
+</body>
+</html>
